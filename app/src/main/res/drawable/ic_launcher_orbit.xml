@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Pure AMOLED dark rounded base -->
+    <path
+        android:fillColor="#080A12"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Subtle outer luminous halo -->
+    <path
+        android:fillColor="#1A6366F1"
+        android:pathData="M34,34h40c11.05,0 20,8.95 20,20s-8.95,20 -20,20h-40c-11.05,0 -20,-8.95 -20,-20s8.95,-20 20,-20z" />
+    <!-- Dynamic Island sleek pill -->
+    <path
+        android:fillColor="#000000"
+        android:strokeWidth="2.5"
+        android:strokeColor="#6366F1"
+        android:pathData="M32,40h44c7.73,0 14,6.27 14,14s-6.27,14 -14,14h-44c-7.73,0 -14,-6.27 -14,-14s6.27,-14 14,-14z" />
+    <!-- Camera lens dot -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M54,54m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
+    <!-- Glowing emerald live dot -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M73,54m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <!-- Waveform bars on left -->
+    <path
+        android:fillColor="#818CF8"
+        android:pathData="M30,50h2.5v8h-2.5zM35,47h2.5v14h-2.5zM40,51h2.5v6h-2.5z" />
+</vector>

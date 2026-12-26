@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="emergency_restore"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_island"
+        android:shortcutShortLabel="@string/shortcut_restore_short"
+        android:shortcutLongLabel="@string/shortcut_restore_long">
+        <intent
+            android:action="com.orbit.island.ACTION_EMERGENCY_RESTORE_UI"
+            android:targetPackage="com.orbit.island"
+            android:targetClass="com.orbit.island.ui.settings.MainActivity" />
+    </shortcut>
+</shortcuts>

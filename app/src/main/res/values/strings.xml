@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orbit Island</string>
+    <string name="accessibility_label">Orbit Island - الجزيرة التفاعلية</string>
+    <string name="accessibility_description">تعرض الجزيرة التفاعلية فوق ثقب الكاميرا وشريط الحالة دون قراءة محتوى الشاشة أو الاتصال بالإنترنت.</string>
+    <string name="notification_listener_label">Orbit Island - قارئ الإشعارات والوسائط</string>
+    <string name="tile_restore_label">استعادة Now Bar</string>
+    <string name="shortcut_restore_short">استعادة النظام</string>
+    <string name="shortcut_restore_long">استعادة شريط Now Bar والإشعارات فوراً</string>
+</resources>
