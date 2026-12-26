@@ -1,0 +1,76 @@
+name: Build Orbit Island APK
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 35 & Build Tools 35.0.0
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle 8.8
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Build Debug APK
+        run: |
+          gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Verify Zero Internet Permissions
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          echo "=== Merged APK Permissions ==="
+          PERMS=$("$ANDROID_HOME/build-tools/35.0.0/aapt2" dump permissions "$APK")
+          echo "$PERMS"
+          if echo "$PERMS" | grep -qE "android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|ACCESS_WIFI_STATE)"; then
+            echo "ERROR: Forbidden network permission found in merged APK!"
+            exit 1
+          fi
+          echo "PRIVACY CHECK PASSED: ZERO network permissions!"
+
+      - name: Rename installable APK
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk OrbitIsland-S23-OneUI85.apk
+          ls -lh OrbitIsland-S23-OneUI85.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrbitIsland-S23-OneUI85-APK
+          path: OrbitIsland-S23-OneUI85.apk
+
+      - name: Publish Ready APK to GitHub Releases
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: "Orbit Island v1.0.0 — Galaxy S23 / One UI 8.5"
+          body: |
+            نسخة جاهزة للتثبيت المباشر على **Samsung Galaxy S23 (One UI 8.5)**.
+            - ✅ **خصوصية 100%:** تم التحقق آلياً عبر `aapt2` من خلو ملف APK تماماً من صلاحيات الإنترنت والشبكة.
+            - ✅ **جميع الميزات مفعّلة:** الموسيقى، المكالمات (العادية + واتساب/VoIP)، المؤقتات، وضع الصامت/الاهتزاز/العام، إشعارات التطبيقات والرد السريع، الشحن، استوديو الحركة والفيزياء، التحكم الآمن في Now Bar مع الاستعادة الفورية، وربط Shizuku.
+          files: OrbitIsland-S23-OneUI85.apk
+          make_latest: "true"
