@@ -48,7 +48,30 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          gradle assembleDebug --no-daemon --stacktrace
+          set -o pipefail
+          gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/gradle_build.log
+
+      - name: Upload Build Error Log on Failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LOG_FILE="/tmp/gradle_build.log"
+          if [ -f "$LOG_FILE" ]; then
+            grep -nE "^e:|^FAILURE:|What went wrong:|^\* |Exception:|error:" -A 2 "$LOG_FILE" | head -n 120 > /tmp/gradle_errors.txt || true
+            tail -n 80 "$LOG_FILE" >> /tmp/gradle_errors.txt
+          else
+            echo "No gradle_build.log generated" > /tmp/gradle_errors.txt
+          fi
+          BODY=$(jq -Rs '{body: ("```\n" + . + "\n```")}' /tmp/gradle_errors.txt)
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git checkout --orphan ci-logs
+          git rm -rf . || true
+          cp /tmp/gradle_errors.txt build-error.log
+          git add build-error.log
+          git commit -m "Build error log for $GITHUB_SHA"
+          git push -f origin ci-logs
 
       - name: Verify Zero Internet Permissions
         run: |
