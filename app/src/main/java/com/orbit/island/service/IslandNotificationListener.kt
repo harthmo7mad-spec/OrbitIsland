@@ -153,13 +153,13 @@ class IslandNotificationListener : NotificationListenerService() {
 
     private fun pushCurrentMedia() {
         val controller = activeController ?: return
-        val metadata = controller.metadata
+        val metadata = controller.metadata ?: return
         val pbState = controller.playbackState
         val isPlaying = pbState?.state == PlaybackState.STATE_PLAYING ||
             pbState?.state == PlaybackState.STATE_BUFFERING
 
-        val title = metadata?.getString(MediaMetadata.METADATA_KEY_TITLE)
-            ?: metadata?.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE)
+        val title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE)
+            ?: metadata.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE)
             ?: return
         val artist = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST)
             ?: metadata.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST)
