@@ -1,0 +1,62 @@
+name: "🐞 إبلاغ عن مشكلة | Bug Report"
+description: "أبلغ عن خطأ أو تداخل في الشاشة أو مشكلة في التفاعل أو Shizuku"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكراً لمساهمتك في تحسين **Orbit Island**! يرجى تعبئة التفاصيل أدناه لتسهيل تشخيص المشكلة وإصلاحها بسرعة.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "وصف المشكلة / Description"
+      description: "ما الذي حدث بالضبط؟ وما السلوك المتوقع؟"
+      placeholder: "مثلاً: عند تشغيل الموسيقى تظهر الجزيرة مائلة فوق شريط الحالة..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "خطوات إعادة المشكلة / Steps to Reproduce"
+      placeholder: |
+        1. افتح التطبيق...
+        2. فعّل ميزة...
+        3. لاحظ المشكلة...
+    validations:
+      required: false
+
+  - type: input
+    id: device
+    attributes:
+      label: "طراز الهاتف / Device Model"
+      placeholder: "Samsung Galaxy S23 (SM-S911B)"
+    validations:
+      required: true
+
+  - type: input
+    id: os_version
+    attributes:
+      label: "إصدار النظام وواجهة One UI / OS Version"
+      placeholder: "Android 16 / One UI 8.5"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: shizuku
+    attributes:
+      label: "حالة Shizuku / Shizuku Status"
+      options:
+        - "غير مستخدم / Not used"
+        - "مثبّت ويعمل مع صلاحية / Running & Granted"
+        - "مثبّت لكن غير مشغّل / Installed but not running"
+    validations:
+      required: true
+
+  - type: textarea
+    id: media
+    attributes:
+      label: "لقطات شاشة أو تسجيل فيديو (اختياري) / Screenshots"
+      description: "يمكنك سحب وإفلات صورة أو فيديو هنا لتوضيح المشكلة بصرياً."

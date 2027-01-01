@@ -1,0 +1,31 @@
+name: "✨ اقتراح ميزة أو تحسين | Feature Request"
+description: "اقترح ميزة جديدة، حركة/أنيميشن، أو تحسيناً لتجربة One UI"
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        نرحب بجميع الأفكار والاقتراحات لتطوير **Orbit Island**! يرجى تذكر أن التطبيق **لا يتصل بالإنترنت إطلاقاً** حفاظاً على الخصوصية.
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: "ما الميزة التي تقترحها؟ / Proposed Feature"
+      description: "اشرح الفكرة وكيف ترغب أن تتفاعل داخل الجزيرة."
+    validations:
+      required: true
+
+  - type: textarea
+    id: use_case
+    attributes:
+      label: "لماذا هذه الميزة مفيدة؟ / Use Case"
+      placeholder: "كيف ستحسّن تجربتك اليومية على هاتفك؟"
+    validations:
+      required: false
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: "أمثلة أو صور مرجعية (اختياري) / References"
+      description: "مثال من iOS أو لقطة شاشة أو تصميم مقترح."
